@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>마음배달부 — 1학년 5반 어버이날</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Myeongjo:wght@400;700&display=swap');
+
+  :root {
+    --green-light:  #d4edd8;
+    --green-mid:    #a8d5af;
+    --green-soft:   #7bbf87;
+    --green-deep:   #4e9e5f;
+    --green-text:   #2d6b3a;
+    --bg:           #f4faf5;
+    --card-bg:      #ffffff;
+    --letter-bg:    #fdfff8;
+    --letter-line:  #e4f0e6;
+    --reply-bg:     #f0fbf2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    font-family: 'Jua', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    color: #2a3a2d;
+    font-size: 18px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ── 헤더 ── */
+  .header {
+    background: linear-gradient(135deg, #b2deb8 0%, #a0d4a8 40%, #c5e8c8 100%);
+    text-align: center;
+    padding: 2.4rem 1rem 2rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--green-mid);
+  }
+
+  .header-deco {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none; overflow: hidden;
+  }
+
+  .header-deco span {
+    position: absolute; font-size: 1.5rem; opacity: 0.3;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-9px); }
+  }
+
+  .header-deco span:nth-child(1)  { top:14%; left:4%;   animation-delay:0s; }
+  .header-deco span:nth-child(2)  { top:60%; left:8%;   animation-delay:1s; }
+  .header-deco span:nth-child(3)  { top:20%; left:18%;  animation-delay:2s; }
+  .header-deco span:nth-child(4)  { top:70%; left:25%;  animation-delay:0.5s; }
+  .header-deco span:nth-child(5)  { top:10%; right:5%;  animation-delay:1.5s; }
+  .header-deco span:nth-child(6)  { top:65%; right:9%;  animation-delay:0.8s; }
+  .header-deco span:nth-child(7)  { top:35%; right:20%; animation-delay:2.2s; }
+  .header-deco span:nth-child(8)  { top:80%; right:30%; animation-delay:1.2s; }
+  .header-deco span:nth-child(9)  { top:5%;  left:45%;  animation-delay:0.3s; }
+  .header-deco span:nth-child(10) { top:85%; left:50%;  animation-delay:1.8s; }
+
+  .header-inner { position: relative; z-index: 1; }
+
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.55);
+    border: 1.5px solid rgba(255,255,255,0.8);
+    border-radius: 30px;
+    padding: 4px 16px;
+    font-size: 0.82rem;
+    color: var(--green-text);
+    margin-bottom: 0.7rem;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(4px);
+  }
+
+  /* 제목 + 하트편지지 SVG */
+  .header-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 0.3rem;
+  }
+
+  .header h1 {
+    font-family: 'Jua', sans-serif;
+    font-size: 2.6rem;
+    color: var(--green-text);
+    text-shadow: 0 2px 10px rgba(255,255,255,0.7);
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  /* 하트편지지 SVG 인라인 */
+  .heart-letter-svg {
+    width: 52px;
+    height: 52px;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.12));
+    flex-shrink: 0;
+  }
+
+  .header p {
+    font-size: 0.95rem;
+    color: var(--green-text);
+    opacity: 0.85;
+  }
+
+  /* ── 레이아웃 ── */
+  .container { max-width: 520px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+
+  /* ── 학생 목록 ── */
+  .section-title {
+    font-size: 1.15rem; color: var(--green-deep);
+    text-align: center; margin: 1.2rem 0 1.1rem;
+  }
+
+  .student-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 11px;
+  }
+
+  @media (max-width: 360px) {
+    .student-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .student-card {
+    background: var(--card-bg);
+    border: 2.5px solid var(--green-light);
+    border-radius: 20px;
+    padding: 1rem 0.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .student-card:active {
+    transform: scale(0.95);
+    box-shadow: 0 4px 14px rgba(78,158,95,0.2);
+  }
+
+  .student-card .num     { font-size: 0.72rem; color: #bbb; margin-bottom: 3px; }
+  .student-card .envelope{ font-size: 1.9rem; margin-bottom: 5px; }
+  .student-card .name    { font-size: 1rem; color: #2a3a2d; }
+
+  .replied-badge {
+    position: absolute; top: 5px; right: 6px;
+    font-size: 9px; background: var(--green-deep); color: white;
+    border-radius: 20px; padding: 2px 6px;
+  }
+
+  /* ── 공통 버튼 ── */
+  .back-btn {
+    background: none; border: none; color: var(--green-deep);
+    font-family: 'Jua', sans-serif; font-size: 1.1rem;
+    cursor: pointer; padding: 8px 0; margin-bottom: 1.1rem;
+    display: flex; align-items: center; gap: 5px;
+    -webkit-user-select: none; user-select: none;
+  }
+
+  .submit-btn {
+    margin-top: 0.9rem;
+    background: linear-gradient(135deg, var(--green-soft), var(--green-deep));
+    color: white; border: none; border-radius: 18px;
+    padding: 1rem 2rem; font-family: 'Jua', sans-serif;
+    font-size: 1.15rem; cursor: pointer; width: 100%;
+    transition: opacity 0.15s, transform 0.1s;
+    box-shadow: 0 3px 12px rgba(78,158,95,0.28);
+    -webkit-user-select: none; user-select: none;
+  }
+
+  .submit-btn:active { transform: scale(0.97); opacity: 0.9; }
+
+  /* ── 비밀번호 ── */
+  #screen-pw { display: none; }
+
+  .pw-box {
+    background: var(--card-bg);
+    border: 2.5px solid var(--green-light);
+    border-radius: 28px; padding: 2.2rem 1.4rem;
+    text-align: center; max-width: 380px; margin: 0 auto;
+    box-shadow: 0 4px 20px rgba(78,158,95,0.1);
+  }
+
+  .pw-box h2   { font-size: 1.45rem; color: var(--green-text); margin-bottom: 0.4rem; }
+  .pw-box p    { font-size: 1rem; color: #888; margin-bottom: 1.6rem; line-height: 1.7; }
+
+  .pw-dots { display: flex; justify-content: center; gap: 16px; margin-bottom: 1.4rem; }
+
+  .pw-dot {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 2.5px solid var(--green-mid); background: white;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .pw-dot.filled {
+    background: var(--green-soft); border-color: var(--green-soft);
+    transform: scale(1.2);
+  }
+
+  .numpad {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; max-width: 280px; margin: 0 auto;
+  }
+
+  .numpad-btn {
+    background: #f0faf2; border: 2px solid var(--green-light);
+    border-radius: 18px; padding: 1rem;
+    font-size: 1.4rem; font-family: 'Jua', sans-serif;
+    color: #2a3a2d; cursor: pointer;
+    transition: background 0.1s, transform 0.1s;
+    -webkit-user-select: none; user-select: none;
+    min-height: 60px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .numpad-btn:active { transform: scale(0.91); background: var(--green-light); }
+
+  .numpad-btn.del {
+    font-size: 0.9rem; color: #aaa;
+    background: #f5f5f5; border-color: #e8e8e8;
+  }
+
+  .pw-error { color: #d05050; font-size: 0.95rem; margin-top: 1rem; min-height: 1.4em; }
+
+  /* ── 편지 ── */
+  #screen-letter { display: none; }
+
+  /* ── 학생 편지 쓰기 박스 ── */
+  .letter-write-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .letter-to {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.1rem; color: var(--green-text);
+    margin-bottom: 0.7rem; font-weight: 700; letter-spacing: 0.03em;
+  }
+
+  .letter-body {
+    width: 100%;
+    border: 2.5px solid var(--green-light); border-radius: 18px;
+    padding: 1.1rem; font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.1rem; line-height: 2; resize: vertical; min-height: 140px;
+    color: #1e2e20; background: var(--letter-bg); outline: none;
+    letter-spacing: 0.03em;
+    -webkit-appearance: none;
+  }
+
+  .letter-body:focus { border-color: var(--green-soft); }
+
+  .letter-from {
+    text-align: right; margin-top: 0.8rem;
+    font-family: 'Nanum Myeongjo', serif;
+    color: var(--green-text); font-size: 1.05rem;
+    font-weight: 700; letter-spacing: 0.03em;
+  }
+
+  /* ── 답장 ── */
+  .reply-section { margin-top: 2.5rem; }
+  .reply-section h3 { font-size: 1.1rem; color: var(--green-deep); margin-bottom: 0.9rem; }
+
+  .reply-paper {
+    background: var(--reply-bg);
+    border: 2px solid var(--green-light); border-radius: 22px;
+    padding: 1.8rem 1.5rem; margin-bottom: 1rem;
+    background-image: repeating-linear-gradient(
+      to bottom, transparent,
+      transparent calc(2.9rem - 1px),
+      #d8eeda calc(2.9rem - 1px),
+      #d8eeda 2.9rem
+    );
+    background-size: 100% 2.9rem;
+  }
+
+  .reply-body {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.12rem; line-height: 2.9rem;
+    color: #1e3022; white-space: pre-wrap; letter-spacing: 0.04em;
+  }
+
+  .reply-from { text-align: right; color: var(--green-deep); font-size: 0.95rem; margin-top: 0.9rem; }
+
+  textarea {
+    width: 100%; border: 2.5px solid var(--green-light); border-radius: 18px;
+    padding: 1.1rem; font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.1rem; line-height: 2; resize: vertical; min-height: 140px;
+    color: #1e2e20; background: var(--letter-bg); outline: none;
+    letter-spacing: 0.03em;
+    -webkit-appearance: none;
+  }
+
+  textarea:focus { border-color: var(--green-soft); }
+
+  /* ── 관리자 ── */
+  #screen-admin { display: none; }
+
+  .admin-link { text-align: center; margin-top: 2rem; }
+  .admin-link button {
+    background: none; border: none; color: #ccc;
+    font-size: 0.9rem; cursor: pointer; font-family: 'Jua', sans-serif;
+    padding: 8px;
+  }
+
+  .admin-box { background: var(--card-bg); border: 2px solid #ddd; border-radius: 24px; padding: 1.5rem; }
+  .admin-box h2 { font-size: 1.2rem; color: #666; margin-bottom: 0.5rem; text-align: center; }
+
+  .admin-student-row {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 10px 0; border-bottom: 1px solid #f2f2f2; flex-wrap: wrap;
+  }
+
+  .admin-student-row .anum { font-size: 0.88rem; color: #bbb; padding-top: 8px; min-width: 28px; }
+
+  .admin-student-row input[type="text"] {
+    border: 2px solid #e0e0e0; border-radius: 10px;
+    padding: 7px 9px; font-family: 'Jua', sans-serif; font-size: 1rem; outline: none;
+    -webkit-appearance: none;
+  }
+
+  .admin-student-row textarea {
+    border: 2px solid var(--green-light); border-radius: 10px;
+    padding: 8px 10px; font-family: 'Nanum Myeongjo', serif;
+    font-size: 0.98rem; min-height: 80px; flex: 1; min-width: 160px; resize: vertical;
+    background: var(--letter-bg); -webkit-appearance: none;
+  }
+
+  .save-row-btn {
+    background: var(--green-soft); color: white; border: none;
+    border-radius: 12px; padding: 7px 14px;
+    font-family: 'Jua', sans-serif; font-size: 0.92rem; cursor: pointer;
+  }
+
+  .save-row-btn:active { background: var(--green-deep); }
+
+  /* ── 학생 첨부 사진 (편지 아래) ── */
+  .student-photos-section {
+    margin-top: 1.2rem;
+    background: #f6fdf7;
+    border: 2px solid var(--green-light);
+    border-radius: 20px;
+    padding: 1rem 1rem 0.8rem;
+  }
+
+  .student-photos-label {
+    font-size: 0.92rem;
+    color: var(--green-deep);
+    margin-bottom: 0.7rem;
+    font-weight: bold;
+  }
+
+  .reply-photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .reply-photos img {
+    width: 100%; aspect-ratio: 1; object-fit: cover;
+    border-radius: 12px; border: 2px solid var(--green-light);
+  }
+
+  .photo-remove-btn {
+    position: absolute; top: 4px; right: 4px;
+    background: rgba(0,0,0,0.45); color: white;
+    border: none; border-radius: 50%;
+    width: 22px; height: 22px; font-size: 0.7rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+  }
+
+  /* 관리자 사진 추가 버튼 */
+  .admin-photo-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+    margin-top: 4px;
+  }
+
+  .admin-photo-thumb {
+    position: relative;
+    width: 60px; height: 60px;
+    border-radius: 10px; overflow: hidden;
+    border: 2px solid var(--green-light);
+    flex-shrink: 0;
+  }
+
+  .admin-photo-thumb img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+
+  .admin-photo-add {
+    display: flex; align-items: center; justify-content: center;
+    width: 60px; height: 60px;
+    border: 2px dashed var(--green-mid);
+    border-radius: 10px;
+    cursor: pointer;
+    background: #f6fdf7;
+    font-size: 0.72rem;
+    color: var(--green-deep);
+    text-align: center;
+    flex-shrink: 0;
+    line-height: 1.3;
+  }
+
+  .admin-photo-add:active { background: var(--green-light); }
+
+  /* ── 답장 사진 첨부 ── */
+  .photo-upload-wrap {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .photo-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .photo-preview-item {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: #eee;
+    border: 2px solid var(--green-light);
+  }
+
+  .photo-preview-item img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+
+  .photo-remove-btn {
+    position: absolute; top: 4px; right: 4px;
+    background: rgba(0,0,0,0.45); color: white;
+    border: none; border-radius: 50%;
+    width: 22px; height: 22px; font-size: 0.7rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+    -webkit-user-select: none; user-select: none;
+  }
+
+  .photo-upload-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f0faf2;
+    border: 2px dashed var(--green-mid);
+    border-radius: 14px;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    -webkit-user-select: none; user-select: none;
+  }
+
+  .photo-upload-btn:active { background: var(--green-light); border-color: var(--green-deep); }
+
+  .photo-upload-icon { font-size: 1.4rem; flex-shrink: 0; }
+
+  .photo-upload-text {
+    font-size: 0.98rem;
+    color: var(--green-deep);
+  }
+
+  /* 기존 답장 사진 표시 */
+  .reply-photos-display {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 0.8rem;
+  }
+
+  .reply-photos-display img {
+    width: 100%; aspect-ratio: 1; object-fit: cover;
+    border-radius: 12px; border: 2px solid var(--green-light);
+  }
+
+  /* ── 토스트 ── */
+  .toast {
+    position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%);
+    background: var(--green-deep); color: white; border-radius: 30px;
+    padding: 13px 26px; font-size: 1rem;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 9999;
+    white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+
+  .toast.show { opacity: 1; }
+
+  /* ── 화면 전환 ── */
+  .screen { animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── 안전영역 (노치 대응) ── */
+  @supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .container { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-deco">
+    <span>🌿</span><span>🌸</span><span>💌</span><span>🌷</span>
+    <span>🍀</span><span>🌱</span><span>💚</span><span>🌸</span>
+    <span>🌿</span><span>🌷</span>
+  </div>
+  <div class="header-inner">
+    <div class="header-badge">시각디자인과 1학년 5반 · 2026년 어버이날</div>
+    <div class="header-title-row">
+      <!-- 하트편지지 SVG -->
+      <svg class="heart-letter-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <!-- 편지 봉투 몸체 -->
+        <rect x="6" y="22" width="68" height="46" rx="7" ry="7" fill="#ffffff" opacity="0.92"/>
+        <!-- 편지 봉투 플랩 (위쪽 삼각형) -->
+        <path d="M6 22 L40 50 L74 22 Z" fill="#d4edd8" opacity="0.95"/>
+        <!-- 봉투 테두리 -->
+        <rect x="6" y="22" width="68" height="46" rx="7" ry="7" fill="none" stroke="#7bbf87" stroke-width="2.5"/>
+        <!-- 봉투 열린 선 -->
+        <path d="M6 22 L40 50 L74 22" fill="none" stroke="#7bbf87" stroke-width="2"/>
+        <!-- 하트 -->
+        <path d="M40 34
+          C40 34 29 24 24 28
+          C18 32 20 42 27 46
+          C32 49 40 56 40 56
+          C40 56 48 49 53 46
+          C60 42 62 32 56 28
+          C51 24 40 34 40 34 Z"
+          fill="#ff8fa3" opacity="0.9"/>
+        <!-- 하트 광택 -->
+        <ellipse cx="32" cy="32" rx="3.5" ry="2" fill="white" opacity="0.5" transform="rotate(-30 32 32)"/>
+      </svg>
+      <h1>마음배달부</h1>
+    </div>
+    <p>아이의 따뜻한 마음을 전해드려요 🌿</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 1. 학생 목록 -->
+  <div id="screen-list" class="screen">
+    <p class="section-title">🌿 자녀의 이름을 눌러 편지를 확인하세요</p>
+    <div class="student-grid" id="student-grid"></div>
+    <div class="admin-link">
+      <button onclick="showAdminPw()">🔧 선생님 관리</button>
+    </div>
+  </div>
+
+  <!-- 2. 비밀번호 -->
+  <div id="screen-pw" class="screen">
+    <button class="back-btn" onclick="goList()">← 목록으로</button>
+    <div class="pw-box">
+      <div style="font-size:2.8rem;margin-bottom:0.5rem">💌</div>
+      <h2 id="pw-student-name"></h2>
+      <p>학부모님 핸드폰 뒷자리 4자리를<br>입력해 주세요</p>
+      <div class="pw-dots">
+        <div class="pw-dot" id="d0"></div>
+        <div class="pw-dot" id="d1"></div>
+        <div class="pw-dot" id="d2"></div>
+        <div class="pw-dot" id="d3"></div>
+      </div>
+      <div class="numpad">
+        <button class="numpad-btn" onclick="numInput('1')">1</button>
+        <button class="numpad-btn" onclick="numInput('2')">2</button>
+        <button class="numpad-btn" onclick="numInput('3')">3</button>
+        <button class="numpad-btn" onclick="numInput('4')">4</button>
+        <button class="numpad-btn" onclick="numInput('5')">5</button>
+        <button class="numpad-btn" onclick="numInput('6')">6</button>
+        <button class="numpad-btn" onclick="numInput('7')">7</button>
+        <button class="numpad-btn" onclick="numInput('8')">8</button>
+        <button class="numpad-btn" onclick="numInput('9')">9</button>
+        <button class="numpad-btn del" onclick="numDel()">✕ 지우기</button>
+        <button class="numpad-btn" onclick="numInput('0')">0</button>
+        <button class="numpad-btn del" onclick="numClear()">전체삭제</button>
+      </div>
+      <div class="pw-error" id="pw-error"></div>
+    </div>
+  </div>
+
+  <!-- 3. 편지 열람 -->
+  <div id="screen-letter" class="screen">
+    <button class="back-btn" onclick="goList()">← 목록으로</button>
+
+    <!-- 학생 편지 -->
+    <div class="letter-write-box">
+      <div class="letter-to">사랑하는 부모님께 💚</div>
+      <textarea class="letter-body" id="letter-body" oninput="saveLetter()" placeholder="편지 내용을 입력하세요"></textarea>
+      <div class="letter-from" id="letter-from"></div>
+    </div>
+
+    <!-- 학생이 첨부한 사진 -->
+    <div class="student-photos-section" id="student-photos-section" style="display:none">
+      <div class="student-photos-label">📷 아이가 보낸 사진</div>
+      <div class="reply-photos" id="student-photos-grid"></div>
+    </div>
+
+    <!-- 사진 첨부 (편지 박스에 가깝게) -->
+    <div class="photo-upload-wrap" id="photo-upload-wrap-outer">
+      <div class="photo-preview-grid" id="photo-preview-grid"></div>
+      <label class="photo-upload-btn" id="photo-upload-btn">
+        <input type="file" id="photo-file-input" accept="image/*" multiple onchange="handlePhotoSelect(event)" style="display:none">
+        <span class="photo-upload-icon">📷</span>
+        <span class="photo-upload-text">사진 첨부 <span id="photo-count-label">(0/3)</span></span>
+      </label>
+    </div>
+
+    <!-- 답장 섹션 (사진 첨부와 간격 띄움) -->
+    <div class="reply-section">
+      <div id="existing-reply-box" style="display:none">
+        <h3>💚 부모님의 답장</h3>
+        <div class="reply-paper">
+          <div class="reply-body" id="existing-reply-body"></div>
+          <div class="reply-from">— 부모님이 💚</div>
+        </div>
+        <!-- 부모님이 보낸 사진 표시 -->
+        <div id="existing-reply-photos" class="reply-photos-display" style="display:none"></div>
+      </div>
+      <div id="write-reply-box">
+        <h3>✍️ 답장 쓰기</h3>
+        <textarea id="reply-input" placeholder="아이에게 따뜻한 답장을 써주세요 💚"></textarea>
+        <button class="submit-btn" onclick="submitReply()">💌 답장 보내기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 관리자 -->
+  <div id="screen-admin" class="screen">
+    <button class="back-btn" onclick="goList()">← 목록으로</button>
+    <div class="admin-box">
+      <h2>🔧 선생님 관리 페이지</h2>
+      <p style="font-size:0.9rem;color:#bbb;text-align:center;margin-bottom:1rem">비밀번호(핸드폰 뒷 4자리)와 편지 내용을 입력하고 저장하세요!</p>
+      <div id="admin-list"></div>
+      <button class="submit-btn" style="margin-top:1.2rem" onclick="saveAll()">💾 전체 저장</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_STUDENTS = [
+  { num:1,  name:'강다솜', pw:'0633', letter:'엄마 아빠, 항상 저를 위해 열심히 일해주셔서 감사해요.\n사랑해요! 💚', reply:'' },
+  { num:2,  name:'강이찬', pw:'4461', letter:'부모님께\n항상 응원해주셔서 감사해요. 사랑합니다!', reply:'' },
+  { num:3,  name:'고채은', pw:'3614', letter:'엄마 아빠, 맛있는 밥 해주셔서 고마워요.\n건강하게 오래 사세요 🌿', reply:'' },
+  { num:4,  name:'김동환', pw:'2131', letter:'부모님, 저를 늘 믿어주셔서 고마워요.\n앞으로 더 열심히 할게요!', reply:'' },
+  { num:5,  name:'김소율', pw:'6907', letter:'엄마 아빠 사랑해요 💚\n어버이날 축하드려요!', reply:'' },
+  { num:6,  name:'김예주', pw:'2369', letter:'부모님, 항상 제 편이 되어주셔서 감사해요.\n사랑합니다 🌿', reply:'' },
+  { num:7,  name:'김은솔', pw:'7451', letter:'엄마 아빠, 저 학교 잘 다니고 있어요.\n걱정 마세요! 사랑해요 💌', reply:'' },
+  { num:8,  name:'박정원', pw:'0504', letter:'부모님께\n오늘 이 편지에 제 마음을 담았어요.\n감사하고 사랑합니다!', reply:'' },
+  { num:9,  name:'박정훈', pw:'4790', letter:'엄마 아빠 덕분에 매일 행복해요.\n어버이날 축하드려요 🌿', reply:'' },
+  { num:10, name:'백경민', pw:'6628', letter:'부모님, 항상 저를 응원해주셔서 감사해요.\n사랑합니다 💚', reply:'' },
+  { num:11, name:'서지아', pw:'4001', letter:'엄마 아빠, 제가 더 잘할게요.\n사랑해요! 🌿', reply:'' },
+  { num:12, name:'송재인', pw:'0474', letter:'부모님께\n항상 곁에 있어주셔서 고마워요.\n사랑합니다 💌', reply:'' },
+  { num:13, name:'여은우', pw:'3426', letter:'엄마 아빠, 어버이날 축하드려요!\n오래오래 건강하세요 🌿', reply:'' },
+  { num:14, name:'이윤서', pw:'2404', letter:'부모님, 저를 믿어주셔서 감사해요.\n열심히 할게요! 사랑해요 💚', reply:'' },
+  { num:15, name:'이윤선', pw:'5200', letter:'엄마 아빠 사랑해요.\n항상 행복하세요 🌿', reply:'' },
+  { num:16, name:'이은혁', pw:'0247', letter:'부모님께\n늘 응원해주셔서 감사합니다.\n사랑합니다! 💌', reply:'' },
+  { num:17, name:'이채원', pw:'0907', letter:'엄마 아빠, 어버이날에 이 편지를 드려요.\n건강하세요! 사랑해요 🌿', reply:'' },
+  { num:18, name:'전민주', pw:'9614', letter:'부모님, 항상 맛있는 밥 해주셔서 고마워요.\n사랑합니다 💚', reply:'' },
+  { num:19, name:'정승찬', pw:'6846', letter:'엄마 아빠 덕분에 잘 지내고 있어요.\n어버이날 축하드려요 🌿', reply:'' },
+  { num:20, name:'조채훈', pw:'9964', letter:'부모님께\n감사하고 사랑합니다.\n항상 건강하세요! 💌', reply:'' },
+  { num:21, name:'조한결', pw:'0926', letter:'엄마 아빠, 저 열심히 할게요.\n사랑해요! 🌿', reply:'' },
+];
+
+const ADMIN_PW = '1234';
+const STORE_KEY = 'maeum_2026_v4';
+
+function loadStudents() {
+  try {
+    const saved = localStorage.getItem(STORE_KEY);
+    if (saved) {
+      const p = JSON.parse(saved);
+      if (p.length === DEFAULT_STUDENTS.length) return p;
+    }
+  } catch(e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+}
+
+function saveStudents(arr) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); } catch(e) {}
+}
+
+let students = loadStudents();
+let currentIdx = null;
+let pwInput = '';
+let pendingPhotos = []; // 부모님 답장 첨부 사진 (base64, 최대 3장)
+
+function show(id) {
+  document.querySelectorAll('.container > div').forEach(el => el.style.display = 'none');
+  const el = document.getElementById(id);
+  el.style.display = 'block';
+  el.classList.remove('screen');
+  void el.offsetWidth;
+  el.classList.add('screen');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goList() { pwInput = ''; currentIdx = null; renderList(); show('screen-list'); }
+
+function renderList() {
+  const grid = document.getElementById('student-grid');
+  grid.innerHTML = '';
+  students.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'student-card';
+    card.innerHTML = `
+      <div class="envelope">${s.reply ? '💌' : '✉️'}</div>
+      <div class="num">${s.num}번</div>
+      <div class="name">${s.name}</div>
+      ${s.reply ? '<div class="replied-badge">답장완료</div>' : ''}
+    `;
+    card.onclick = () => openPw(i);
+    grid.appendChild(card);
+  });
+}
+
+function openPw(idx) {
+  currentIdx = idx; pwInput = '';
+  document.getElementById('pw-student-name').textContent = students[idx].name + '의 편지함';
+  document.getElementById('pw-error').textContent = '';
+  updateDots(); show('screen-pw');
+}
+
+function numInput(n) {
+  if (pwInput.length >= 4) return;
+  pwInput += n; updateDots();
+  if (pwInput.length === 4) setTimeout(checkPw, 160);
+}
+
+function numDel()   { pwInput = pwInput.slice(0,-1); updateDots(); document.getElementById('pw-error').textContent = ''; }
+function numClear() { pwInput = ''; updateDots(); document.getElementById('pw-error').textContent = ''; }
+
+function updateDots() {
+  for (let i = 0; i < 4; i++)
+    document.getElementById('d'+i).classList.toggle('filled', i < pwInput.length);
+}
+
+function checkPw() {
+  if (pwInput === students[currentIdx].pw) {
+    openLetter(currentIdx);
+  } else {
+    document.getElementById('pw-error').textContent = '비밀번호가 맞지 않아요. 다시 시도해 주세요 🥲';
+    pwInput = ''; updateDots();
+  }
+}
+
+function openLetter(idx) {
+  const s = students[idx];
+  document.getElementById('letter-body').value = s.letter || '';
+  document.getElementById('letter-from').textContent = `— ${s.name} 올림 🌿`;
+  document.getElementById('reply-input').value = '';
+
+  // 학생이 첨부한 사진 표시
+  const photosSection = document.getElementById('student-photos-section');
+  const photosGrid    = document.getElementById('student-photos-grid');
+  if (s.letterPhotos && s.letterPhotos.length > 0) {
+    photosGrid.innerHTML = s.letterPhotos.map(src =>
+      `<img src="${src}" alt="첨부 사진">`
+    ).join('');
+    photosSection.style.display = 'block';
+  } else {
+    photosGrid.innerHTML = '';
+    photosSection.style.display = 'none';
+  }
+
+  // 답장 사진 초기화 — 기존 저장된 사진 복원
+  pendingPhotos = (s.replyPhotos && s.replyPhotos.length > 0) ? s.replyPhotos.slice() : [];
+  renderPhotoPreview();
+
+  const existBox = document.getElementById('existing-reply-box');
+  const writeBox = document.getElementById('write-reply-box');
+  const photoWrap = document.getElementById('photo-upload-wrap-outer');
+  if (s.reply) {
+    document.getElementById('existing-reply-body').textContent = s.reply;
+    // 부모님이 보낸 사진 표시
+    const replyPhotosEl = document.getElementById('existing-reply-photos');
+    if (s.replyPhotos && s.replyPhotos.length > 0) {
+      replyPhotosEl.innerHTML = s.replyPhotos.map(src =>
+        `<img src="${src}" alt="첨부 사진">`
+      ).join('');
+      replyPhotosEl.style.display = 'grid';
+    } else {
+      replyPhotosEl.innerHTML = '';
+      replyPhotosEl.style.display = 'none';
+    }
+    existBox.style.display = 'block';
+    writeBox.style.display = 'none';
+    if (photoWrap) photoWrap.style.display = 'none';
+  } else {
+    existBox.style.display = 'none';
+    writeBox.style.display = 'block';
+    if (photoWrap) photoWrap.style.display = 'flex';
+  }
+  show('screen-letter');
+}
+
+function submitReply() {
+  const text = document.getElementById('reply-input').value.trim();
+  if (!text) { showToast('답장 내용을 써주세요 💚'); return; }
+  students[currentIdx].reply = text;
+  saveStudents(students);
+  showToast('💌 답장이 저장되었어요!');
+  setTimeout(() => openLetter(currentIdx), 1000);
+}
+
+/* ── 부모님 답장 사진 첨부 ── */
+function handlePhotoSelect(e) {
+  const files = Array.from(e.target.files);
+  const remaining = 3 - pendingPhotos.length;
+  if (remaining <= 0) { showToast('사진은 최대 3장까지 첨부할 수 있어요 📷'); return; }
+  const toAdd = files.slice(0, remaining);
+  let loaded = 0;
+  toAdd.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      pendingPhotos.push(ev.target.result);
+      loaded++;
+      if (loaded === toAdd.length) {
+        saveReplyPhotos();
+        renderPhotoPreview();
+        showToast('📷 사진이 저장되었어요!');
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value = '';
+}
+
+function removePhoto(idx) {
+  pendingPhotos.splice(idx, 1);
+  saveReplyPhotos();
+  renderPhotoPreview();
+  showToast('사진을 삭제했어요');
+}
+
+function saveReplyPhotos() {
+  if (currentIdx === null) return;
+  students[currentIdx].replyPhotos = pendingPhotos.slice();
+  saveStudents(students);
+}
+
+function renderPhotoPreview() {
+  const grid = document.getElementById('photo-preview-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  pendingPhotos.forEach((src, i) => {
+    const item = document.createElement('div');
+    item.className = 'photo-preview-item';
+    item.innerHTML = `
+      <img src="${src}" alt="첨부 사진 ${i+1}">
+      <button class="photo-remove-btn" onclick="removePhoto(${i})">✕</button>
+    `;
+    grid.appendChild(item);
+  });
+  // 카운트 레이블 업데이트
+  const label = document.getElementById('photo-count-label');
+  if (label) label.textContent = `(${pendingPhotos.length}/3)`;
+  // 3장 다 찼으면 버튼 숨김
+  const btn = document.getElementById('photo-upload-btn');
+  if (btn) btn.style.display = pendingPhotos.length >= 3 ? 'none' : 'flex';
+}
+
+function showAdminPw() {
+  const pw = prompt('선생님 비밀번호를 입력하세요');
+  if (pw === ADMIN_PW) { renderAdmin(); show('screen-admin'); }
+  else if (pw !== null) showToast('비밀번호가 맞지 않아요 🥲');
+}
+
+function renderAdmin() {
+  const list = document.getElementById('admin-list');
+  list.innerHTML = '';
+  students.forEach((s, i) => {
+    const row = document.createElement('div');
+    row.className = 'admin-student-row';
+
+    // 기존 사진 미리보기 HTML
+    const existingPhotosHtml = (s.letterPhotos && s.letterPhotos.length > 0)
+      ? s.letterPhotos.map((src, pi) =>
+          `<div class="admin-photo-thumb">
+            <img src="${src}" alt="사진${pi+1}">
+            <button class="photo-remove-btn" onclick="adminRemovePhoto(${i},${pi})">✕</button>
+          </div>`
+        ).join('')
+      : '';
+
+    row.innerHTML = `
+      <div class="anum">${s.num}번</div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <input type="text" id="aname${i}" value="${s.name}" placeholder="이름" style="width:80px">
+        <input type="text" id="apw${i}" value="${s.pw}" placeholder="비밀번호" maxlength="4" style="width:80px">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:160px">
+        <textarea id="aletter${i}">${s.letter}</textarea>
+        <div class="admin-photo-row" id="admin-photo-row-${i}">
+          ${existingPhotosHtml}
+          <label class="admin-photo-add" id="admin-photo-add-${i}" style="${(s.letterPhotos||[]).length>=3?'display:none':''}">
+            <input type="file" accept="image/*" multiple onchange="adminAddPhoto(event,${i})" style="display:none">
+            <span>📷 사진 추가</span>
+          </label>
+        </div>
+      </div>
+      <button class="save-row-btn" onclick="saveRow(${i})">저장</button>
+    `;
+    list.appendChild(row);
+  });
+}
+
+function saveRow(i) {
+  students[i].name   = document.getElementById('aname'+i).value.trim() || students[i].name;
+  students[i].pw     = document.getElementById('apw'+i).value.trim()   || students[i].pw;
+  students[i].letter = document.getElementById('aletter'+i).value.trim();
+  // letterPhotos는 adminAddPhoto/adminRemovePhoto에서 이미 반영됨
+  saveStudents(students);
+  showToast(`${students[i].name} 학생 저장 완료! 🌿`);
+  renderList();
+}
+
+function saveAll() {
+  students.forEach((_, i) => {
+    students[i].name   = document.getElementById('aname'+i).value.trim() || students[i].name;
+    students[i].pw     = document.getElementById('apw'+i).value.trim()   || students[i].pw;
+    students[i].letter = document.getElementById('aletter'+i).value.trim();
+  });
+  saveStudents(students);
+  showToast('전체 저장 완료! 💾');
+  renderList();
+}
+
+/* ── 관리자 사진 첨부 ── */
+function adminAddPhoto(e, idx) {
+  const files = Array.from(e.target.files);
+  if (!students[idx].letterPhotos) students[idx].letterPhotos = [];
+  const remaining = 3 - students[idx].letterPhotos.length;
+  if (remaining <= 0) { showToast('사진은 최대 3장까지 첨부할 수 있어요 📷'); return; }
+  const toAdd = files.slice(0, remaining);
+  let loaded = 0;
+  toAdd.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      students[idx].letterPhotos.push(ev.target.result);
+      loaded++;
+      if (loaded === toAdd.length) {
+        saveStudents(students);
+        refreshAdminPhotoRow(idx);
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value = '';
+}
+
+function adminRemovePhoto(idx, pi) {
+  if (!students[idx].letterPhotos) return;
+  students[idx].letterPhotos.splice(pi, 1);
+  saveStudents(students);
+  refreshAdminPhotoRow(idx);
+}
+
+function refreshAdminPhotoRow(idx) {
+  const row = document.getElementById('admin-photo-row-' + idx);
+  const addBtn = document.getElementById('admin-photo-add-' + idx);
+  if (!row) return;
+  const photos = students[idx].letterPhotos || [];
+  // 썸네일 다시 렌더
+  const thumbs = photos.map((src, pi) =>
+    `<div class="admin-photo-thumb">
+      <img src="${src}" alt="사진${pi+1}">
+      <button class="photo-remove-btn" onclick="adminRemovePhoto(${idx},${pi})">✕</button>
+    </div>`
+  ).join('');
+  // 기존 썸네일만 교체 (add 버튼은 유지)
+  const existing = row.querySelectorAll('.admin-photo-thumb');
+  existing.forEach(el => el.remove());
+  row.insertAdjacentHTML('afterbegin', thumbs);
+  if (addBtn) addBtn.style.display = photos.length >= 3 ? 'none' : '';
+}
+
+function saveLetter() {
+  if (currentIdx === null) return;
+  students[currentIdx].letter = document.getElementById('letter-body').value;
+  saveStudents(students);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+renderList();
+show('screen-list');
+</script>
+</body>
+</html>
